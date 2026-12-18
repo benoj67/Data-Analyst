@@ -1,3 +1,4 @@
 {
-    "dotnet.defaultSolution": ".Net/Portfolio/Portfoliosite/MyPortfolio.sln"
+    "dotnet.defaultSolution": ".Net/Portfolio/Portfoliosite/MyPortfolio.sln",
+    "python.terminal.useEnvFile": true
 }

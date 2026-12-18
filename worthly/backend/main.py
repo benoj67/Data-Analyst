@@ -1,0 +1,173 @@
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
+from database import engine
+from database import Base, engine
+from fastapi import Depends, HTTPException
+from sqlalchemy.orm import Session
+
+import crud
+import schemas
+from database import SessionLocal
+import models
+
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(
+    title="Worthly API",
+    description="Canadian shopping intelligence API",
+    version="0.1.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+@app.post("/api/products", response_model=schemas.ProductResponse)
+def create_product(
+    product: schemas.ProductCreate,
+    db: Session = Depends(get_db),
+):
+    return crud.create_product(db, product)
+
+
+@app.get("/api/products", response_model=list[schemas.ProductResponse])
+def read_products(
+    search: str | None = None,
+    db: Session = Depends(get_db),
+):
+    return crud.get_products(db, search)
+
+
+@app.get("/api/products/{product_id}", response_model=schemas.ProductResponse)
+def read_product(
+    product_id: int,
+    db: Session = Depends(get_db),
+):
+    product = crud.get_product(db, product_id)
+
+    if product is None:
+        raise HTTPException(status_code=404, detail="Product not found")
+
+    return product
+
+
+@app.get("/")
+def home():
+    return {
+        "message": "Welcome to the Worthly API",
+        "status": "running",
+    }
+
+
+@app.get("/api/health")
+def health():
+    return {"status": "healthy"}
+
+
+@app.get("/api/db-health")
+def database_health():
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+
+        return {"database": "connected"}
+
+    except Exception as error:
+        return {
+            "database": "disconnected",
+            "error": str(error),
+        }
+
+@app.post("/api/retailers", response_model=schemas.RetailerResponse)
+def create_retailer(
+    retailer: schemas.RetailerCreate,
+    db: Session = Depends(get_db),
+):
+    return crud.create_retailer(db, retailer)
+
+
+@app.get("/api/retailers", response_model=list[schemas.RetailerResponse])
+def read_retailers(db: Session = Depends(get_db)):
+    return crud.get_retailers(db)
+
+@app.post(
+    "/api/prices",
+    response_model=schemas.ProductPriceResponse,
+)
+def create_price(
+    price: schemas.ProductPriceCreate,
+    db: Session = Depends(get_db),
+):
+    result = crud.create_product_price(db, price)
+
+    if result is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Product or retailer not found",
+        )
+
+    return result
+
+
+@app.get(
+    "/api/products/{product_id}/prices",
+    response_model=list[schemas.ProductPriceResponse],
+)
+def read_product_prices(
+    product_id: int,
+    db: Session = Depends(get_db),
+):
+    product = crud.get_product(db, product_id)
+
+    if not product:
+        raise HTTPException(
+            status_code=404,
+            detail="Product not found",
+        )
+
+    return crud.get_product_prices(db, product_id)
+
+
+@app.get(
+    "/api/products/{product_id}/compare",
+    response_model=list[schemas.PriceComparisonResponse],
+)
+def compare_prices(
+    product_id: int,
+    db: Session = Depends(get_db),
+):
+    product = crud.get_product(db, product_id)
+
+    if not product:
+        raise HTTPException(
+            status_code=404,
+            detail="Product not found",
+        )
+
+    results = crud.compare_product_prices(db, product_id)
+
+    return [
+        {
+            "product_id": price.product_id,
+            "retailer_id": price.retailer_id,
+            "retailer_name": retailer_name,
+            "price": price.price,
+            "currency": price.currency,
+            "product_url": price.product_url,
+            "recorded_at": price.recorded_at,
+        }
+        for price, retailer_name in results
+    ]
