@@ -99,7 +99,7 @@ const filteredProducts = products.filter((product) => {
 
   if (selectedProduct) {
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
+    <div className="min-h-screen bg-(--background) text-(--foreground)">
       <ProductDetails
         product={selectedProduct}
         onBack={() => setSelectedProduct(null)}
@@ -109,8 +109,8 @@ const filteredProducts = products.filter((product) => {
 }
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors duration-200">
-      <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-xl">
+    <div className="min-h-screen bg-(--background) text-(--foreground) transition-colors duration-200">
+      <header className="sticky top-0 z-50 border-b border-(--border) bg-(--surface)/90 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
           <a href="#" className="flex items-center gap-2">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#16a36a] text-lg font-bold text-white">
@@ -121,7 +121,7 @@ const filteredProducts = products.filter((product) => {
 
           <nav className="hidden items-center gap-8 md:flex">
             {navigation.map((item) => (
-              <a key={item.label} href={item.href} className="text-sm font-medium text-[var(--muted)] transition hover:text-[var(--foreground)]">
+              <a key={item.label} href={item.href} className="text-sm font-medium text-(--muted) transition hover:text-(--foreground)">
                 {item.label}
               </a>
             ))}
@@ -130,7 +130,7 @@ const filteredProducts = products.filter((product) => {
           <div className="hidden items-center gap-3 md:flex">
             <button
               onClick={() => setDarkMode(!darkMode)}
-              className="rounded-xl border border-[var(--border)] p-2.5 transition hover:bg-[var(--background)]"
+              className="rounded-xl border border-(--border) p-2.5 transition hover:bg-(--background)"
               aria-label="Toggle colour theme"
             >
               {darkMode ? <Sun size={18} /> : <Moon size={18} />}
@@ -143,14 +143,14 @@ const filteredProducts = products.filter((product) => {
           <div className="flex items-center gap-2 md:hidden">
             <button
               onClick={() => setDarkMode(!darkMode)}
-              className="rounded-lg border border-[var(--border)] p-2"
+              className="rounded-lg border border-(--border) p-2"
               aria-label="Toggle colour theme"
             >
               {darkMode ? <Sun size={18} /> : <Moon size={18} />}
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="rounded-lg border border-[var(--border)] p-2"
+              className="rounded-lg border border-(--border) p-2"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -159,13 +159,13 @@ const filteredProducts = products.filter((product) => {
         </div>
 
         {mobileMenuOpen && (
-          <nav className="border-t border-[var(--border)] px-5 py-4 md:hidden">
+          <nav className="border-t border-(--border) px-5 py-4 md:hidden">
             {navigation.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-3 text-sm font-medium text-[var(--muted)]"
+                className="block py-3 text-sm font-medium text-(--muted)"
               >
                 {item.label}
               </a>
@@ -193,18 +193,18 @@ const filteredProducts = products.filter((product) => {
               Buy smarter.
             </h1>
 
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-[var(--muted)] sm:text-lg">
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-(--muted) sm:text-lg">
               Compare Canadian prices, uncover genuine deals, and find out whether a product is really worth buying.
             </p>
 
-            <form onSubmit={handleSearch} className="mx-auto mt-10 flex max-w-2xl flex-col gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-xl shadow-black/5 sm:flex-row">
+            <form onSubmit={handleSearch} className="mx-auto mt-10 flex max-w-2xl flex-col gap-2 rounded-2xl border border-(--border) bg-(--surface) p-2 shadow-xl shadow-black/5 sm:flex-row">
               <div className="flex flex-1 items-center gap-3 px-3">
-                <Search size={21} className="shrink-0 text-[var(--muted)]" />
+                <Search size={21} className="shrink-0 text-(--muted)" />
                 <input
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search products, brands, or model numbers..."
-                  className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-[var(--muted)]"
+                  className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-(--muted)"
                 />
               </div>
               <button type="submit" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#16a36a] px-7 text-sm font-semibold text-white transition hover:bg-[#128456]">
@@ -213,12 +213,12 @@ const filteredProducts = products.filter((product) => {
             </form>
 
             {searchMessage && (
-              <p className="mx-auto mt-3 max-w-2xl text-sm text-[var(--muted)]" role="status">
+              <p className="mx-auto mt-3 max-w-2xl text-sm text-(--muted)" role="status">
                 {searchMessage}
               </p>
             )}
 
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[var(--muted)]">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-(--muted)">
               <span>Popular searches:</span>
               {['Graphics cards', 'Laptops', 'Smartphones', 'Monitors'].map((term) => (
                 <button key={term} onClick={() => setSearch(term)} className="font-medium transition hover:text-[#16a36a]">
@@ -229,27 +229,27 @@ const filteredProducts = products.filter((product) => {
           </div>
         </section>
 
-        <section className="border-y border-[var(--border)] bg-[var(--surface)]">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-[var(--border)] px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-8">
+        <section className="border-y border-(--border) bg-(--surface)">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-(--border) px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-8">
             <div className="flex items-center gap-4 py-6 sm:px-6">
               <div className="rounded-xl bg-[#16a36a]/10 p-3 text-[#16a36a]"><TrendingDown size={22} /></div>
               <div>
                 <p className="font-semibold">Real price history</p>
-                <p className="mt-1 text-xs text-[var(--muted)]">See how prices change over time</p>
+                <p className="mt-1 text-xs text-(--muted)">See how prices change over time</p>
               </div>
             </div>
             <div className="flex items-center gap-4 py-6 sm:px-6">
               <div className="rounded-xl bg-blue-500/10 p-3 text-blue-500"><ShieldCheck size={22} /></div>
               <div>
                 <p className="font-semibold">Smarter deal analysis</p>
-                <p className="mt-1 text-xs text-[var(--muted)]">Spot discounts that aren't real deals</p>
+                <p className="mt-1 text-xs text-(--muted)">Spot discounts that aren't real deals</p>
               </div>
             </div>
             <div className="flex items-center gap-4 py-6 sm:px-6">
               <div className="rounded-xl bg-purple-500/10 p-3 text-purple-500"><Bell size={22} /></div>
               <div>
                 <p className="font-semibold">Price drop alerts</p>
-                <p className="mt-1 text-xs text-[var(--muted)]">Know when prices fall</p>
+                <p className="mt-1 text-xs text-(--muted)">Know when prices fall</p>
               </div>
             </div>
           </div>
@@ -279,12 +279,12 @@ const filteredProducts = products.filter((product) => {
         className={`rounded-2xl border p-5 text-left transition hover:-translate-y-1 ${
           selectedCategory === category.name
             ? 'border-[#16a36a] bg-[#16a36a]/10'
-            : 'border-[var(--border)] bg-[var(--surface)] hover:border-[#16a36a]/50'
+            : 'border-(--border) bg-(--surface) hover:border-[#16a36a]/50'
         }`}
       >
         <span className="text-3xl">{category.icon}</span>
         <h3 className="mt-4 font-semibold">{category.name === 'All' ? 'All products' : category.name}</h3>
-        <p className="mt-1 text-xs text-[var(--muted)]">
+        <p className="mt-1 text-xs text-(--muted)">
           {category.description}
         </p>
       </button>
@@ -296,7 +296,7 @@ const filteredProducts = products.filter((product) => {
             <div>
               <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#16a36a]">Discover value</p>
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Explore popular products</h2>
-              <p className="mt-3 text-[var(--muted)]">A preview of the products Worthly will help you evaluate.</p>
+              <p className="mt-3 text-(--muted)">A preview of the products Worthly will help you evaluate.</p>
             </div>
             <a href="#explore" className="inline-flex items-center gap-2 text-sm font-semibold text-[#16a36a]">
               Explore products <ArrowRight size={16} />
@@ -310,18 +310,18 @@ const filteredProducts = products.filter((product) => {
               
 <article
   key={product.name}
-  className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5"
+  className="overflow-hidden rounded-2xl border border-(--border) bg-(--surface) p-5 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5"
 >
-  <div className="flex h-40 items-center justify-center rounded-xl bg-[var(--background)]">
+  <div className="flex h-40 items-center justify-center rounded-xl bg-(--background)">
     <ProductIcon
       size={64}
       strokeWidth={1.2}
-      className="text-[var(--muted)]"
+      className="text-(--muted)"
     />
   </div>
 
   <div className="mt-5 flex items-center justify-between gap-2">
-    <span className="rounded-full bg-[var(--background)] px-3 py-1 text-xs font-medium text-[var(--muted)]">
+    <span className="rounded-full bg-(--background) px-3 py-1 text-xs font-medium text-(--muted)">
       {product.category}
     </span>
 
@@ -330,7 +330,7 @@ const filteredProducts = products.filter((product) => {
         ? 'bg-emerald-500/10 text-emerald-500'
         : product.dealScore >= 65
           ? 'bg-amber-500/10 text-amber-500'
-          : 'bg-[var(--background)] text-[var(--muted)]'
+          : 'bg-(--background) text-(--muted)'
     }`}>
       {product.dealScore >= 80
         ? 'Strong potential'
@@ -357,37 +357,37 @@ const filteredProducts = products.filter((product) => {
 >
   View product details
 </button>
-  <p className="mt-1 text-sm text-[var(--muted)]">
+  <p className="mt-1 text-sm text-(--muted)">
     {product.description}
   </p>
 
   <div className="mt-5 flex items-center justify-between">
     <div>
-      <p className="text-xs text-[var(--muted)]">Example price</p>
+      <p className="text-xs text-(--muted)">Example price</p>
       <p className="mt-1 text-2xl font-bold">{product.price}</p>
-      <p className="mt-1 text-xs text-[var(--muted)] line-through">
+      <p className="mt-1 text-xs text-(--muted) line-through">
         {product.previousPrice}
       </p>
     </div>
 
-    <div className="rounded-xl bg-[var(--background)] p-3 text-center">
+    <div className="rounded-xl bg-(--background) p-3 text-center">
       <p className="text-2xl font-bold text-[#16a36a]">
         {product.dealScore}
       </p>
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+      <p className="text-[10px] font-semibold uppercase tracking-wide text-(--muted)">
         Worthly score
       </p>
-      <p className="text-[10px] text-[var(--muted)]">/ 100</p>
+      <p className="text-[10px] text-(--muted)">/ 100</p>
     </div>
   </div>
 
-  <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[var(--border)] pt-4">
+  <div className="mt-5 grid grid-cols-2 gap-3 border-t border-(--border) pt-4">
     <div>
-      <p className="text-xs text-[var(--muted)]">Historical average</p>
+      <p className="text-xs text-(--muted)">Historical average</p>
       <p className="mt-1 font-semibold">{product.historicalAverage}</p>
     </div>
     <div>
-      <p className="text-xs text-[var(--muted)]">Historical low</p>
+      <p className="text-xs text-(--muted)">Historical low</p>
       <p className="mt-1 font-semibold text-[#16a36a]">
         {product.allTimeLow}
       </p>
@@ -397,7 +397,7 @@ const filteredProducts = products.filter((product) => {
   <div className="mt-5">
     <div className="mb-3 flex items-center justify-between">
       <p className="text-xs font-semibold">Example price trend</p>
-      <span className="text-xs text-[var(--muted)]">8 data points</span>
+      <span className="text-xs text-(--muted)">8 data points</span>
     </div>
 
     <div className="flex h-12 items-end gap-1">
@@ -411,11 +411,11 @@ const filteredProducts = products.filter((product) => {
     </div>
   </div>
 
-  <div className="mt-5 border-t border-[var(--border)] pt-3">
-    <p className="text-xs text-[var(--muted)]">
+  <div className="mt-5 border-t border-(--border) pt-3">
+    <p className="text-xs text-(--muted)">
       Retailer: {product.retailer}
     </p>
-    <p className="mt-2 text-[10px] text-[var(--muted)]">
+    <p className="mt-2 text-[10px] text-(--muted)">
       Illustrative data only. Score and price history are not live or calculated from verified records.
     </p>
   </div>
@@ -423,10 +423,10 @@ const filteredProducts = products.filter((product) => {
               )
             })}
 {filteredProducts.length === 0 && (
-  <div className="col-span-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-6 py-12 text-center">
-    <Search size={32} className="mx-auto text-[var(--muted)]" />
+  <div className="col-span-full rounded-2xl border border-(--border) bg-(--surface) px-6 py-12 text-center">
+    <Search size={32} className="mx-auto text-(--muted)" />
     <h3 className="mt-4 font-semibold">No products found</h3>
-    <p className="mt-2 text-sm text-[var(--muted)]">
+    <p className="mt-2 text-sm text-(--muted)">
       Try another search or browse a different category.
     </p>
     <button
@@ -498,7 +498,7 @@ const filteredProducts = products.filter((product) => {
         <section id="explore" className="mx-auto max-w-7xl px-5 py-20 text-center lg:px-8">
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#16a36a]">The smarter way to shop</p>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Buy with confidence.</h2>
-          <p className="mx-auto mt-4 max-w-xl leading-7 text-[var(--muted)]">
+          <p className="mx-auto mt-4 max-w-xl leading-7 text-(--muted)">
             We're building a better way for Canadians to research purchases, compare retailers, and recognize genuine value.
           </p>
         </section>
@@ -516,16 +516,16 @@ const filteredProducts = products.filter((product) => {
       Your saved products
     </p>
     <h2 className="mt-2 text-3xl font-bold">Your watchlist</h2>
-    <p className="mt-2 text-sm text-[var(--muted)]">
+    <p className="mt-2 text-sm text-(--muted)">
       Keep track of products you are interested in.
     </p>
   </div>
 
   {watchlist.length === 0 ? (
-    <div className="rounded-2xl border border-dashed border-[var(--border)] p-10 text-center">
-      <Bookmark size={32} className="mx-auto text-[var(--muted)]" />
+    <div className="rounded-2xl border border-dashed border-(--border) p-10 text-center">
+      <Bookmark size={32} className="mx-auto text-(--muted)" />
       <p className="mt-4 font-semibold">Your watchlist is empty</p>
-      <p className="mt-2 text-sm text-[var(--muted)]">
+      <p className="mt-2 text-sm text-(--muted)">
         Save products to keep them organized here.
       </p>
     </div>
@@ -536,7 +536,7 @@ const filteredProducts = products.filter((product) => {
         .map((product) => (
           <div
             key={product.name}
-            className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
+            className="rounded-2xl border border-(--border) bg-(--surface) p-5"
           >
             <h3 className="font-semibold">{product.name}</h3>
             <p className="mt-2 text-xl font-bold">{product.price}</p>
@@ -550,7 +550,7 @@ const filteredProducts = products.filter((product) => {
 
             <button
               onClick={() => toggleWatchlist(product.name)}
-              className="ml-5 text-sm text-[var(--muted)] hover:text-red-500"
+              className="ml-5 text-sm text-(--muted) hover:text-red-500"
             >
               Remove
             </button>
@@ -560,13 +560,13 @@ const filteredProducts = products.filter((product) => {
   )}
 </section>
 
-      <footer className="border-t border-[var(--border)] bg-[var(--surface)]">
+      <footer className="border-t border-(--border) bg-(--surface)">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-8 sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <div>
             <a href="#" className="text-xl font-bold tracking-tight">worthly<span className="text-[#16a36a]">.</span></a>
-            <p className="mt-1 text-xs text-[var(--muted)]">Know the price. Know the value. Buy smarter.</p>
+            <p className="mt-1 text-xs text-(--muted)">Know the price. Know the value. Buy smarter.</p>
           </div>
-          <p className="text-xs text-[var(--muted)]">© {new Date().getFullYear()} Worthly. Built for smarter shopping in Canada.</p>
+          <p className="text-xs text-(--muted)">© {new Date().getFullYear()} Worthly. Built for smarter shopping in Canada.</p>
         </div>
       </footer>
     </div>
